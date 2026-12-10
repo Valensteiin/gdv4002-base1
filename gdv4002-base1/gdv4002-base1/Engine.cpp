@@ -326,6 +326,7 @@ GameObject2D* addObject(const char* name, GameObject2D* newObject) {
 		else {
 
 			// name does exist so increase count
+
 			objectCount[collectionName] = objectCount[collectionName] + 1; // pre-increment count against 'name'
 			keyString = string(name) + to_string(objectCount[collectionName]);
 		}

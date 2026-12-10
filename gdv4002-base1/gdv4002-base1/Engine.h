@@ -18,6 +18,7 @@
 #include <bitset>
 #include <glm/glm.hpp>
 #include "texture_loader.h"
+#include <random>
 
 // Define function pointers for render and update functions
 typedef void (*RenderFn)(GLFWwindow* window);
