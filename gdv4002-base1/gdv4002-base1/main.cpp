@@ -27,36 +27,37 @@ int main(void) {
 	}
 
 	//
-	// Setup game scene objects here
+	// Setup game scene objects hered
 	//
 
 	addObject("player1", 
 		glm::vec2(0.5f, 0.5f), 
 		glm::radians(15.0f), 
-		glm::vec2(0.5f, 0.5f), 
+		glm::vec2(0.2f, 0.2f), 
 		"Resources\\Textures\\peashooter.png");
 
 	addObject("enemy",
 		glm::vec2(-0.5f, -0.5f),
 		glm::radians(15.0f),
-		glm::vec2(0.5f, 0.5f),
+		glm::vec2(0.2f, 0.2f),
 		"resources\\Textures\\zombies.png");
 		
 
 	addObject("enemy",
 		glm::vec2(-1.5f, -1.0f),
 		glm::radians(15.0f),
-		glm::vec2(0.5f, 0.5f),
+		glm::vec2(0.2f, 0.2f),
 		"resources\\Textures\\bucketHead.png");
 
 	addObject("enemy",
 		glm::vec2(1.0f, -1.0f),
 		glm::radians(15.0f),
-		glm::vec2(0.5f, 0.5f),
+		glm::vec2(0.2f, 0.2f),
 		"resources\\Textures\\imp.png");
 	//
 	// Set callback functions
 	//
+
 	setUpdateFunction(myUpdate);
 	setKeyboardHandler(myKeyboardHandler);
 	listObjectCounts();
@@ -73,7 +74,41 @@ int main(void) {
 	return 0;
 }
 
-float enemyPhase[3] = { 0.0f, 0.0f, 0.0f };
+
+
+// Handle update after each object's update has been processed
+void postUpdate(GLFWwindow* window, double tDelta) {
+
+	// Get player to track mouse
+
+	// Get mouse coords in screen coordinate space
+	double xpos, ypos;
+	glfwGetCursorPos(window, &xpos, &ypos);
+
+	// get window size in screen coordinates (excludes title bar and borders)
+	int winWidth = 0, winHeight = 0;
+	glfwGetWindowSize(window, &winWidth, &winHeight);
+
+	// normalise (invert y as viewplane y axis direction opposite that of window y axis)
+	glm::vec2 normalisedPos = glm::vec2(xpos / (double)winWidth, 1.0f - ypos / (double)winHeight);
+
+	// map to world coords within the viewplane
+	glm::vec2 mouseViewplaneCoord = glm::vec2(
+		(normalisedPos.x - 0.5f) * getViewplaneWidth(),
+		(normalisedPos.y - 0.5f) * getViewplaneHeight()
+	);
+
+	if (GameObject2D* player = getObject("player1")) {
+
+		// get vector from player's position to mouse cursor in viewplane coords
+		glm::vec2 directionToMouse = mouseViewplaneCoord - player->position;
+
+		// set player's orientation to angle of direction vector, so player turns to location of mouse cursor
+		player->orientation = std::atan2(directionToMouse.y, directionToMouse.x);
+	}
+}
+	
+	float enemyPhase[3] = { 0.0f, 0.0f, 0.0f };
 float enemyPhaseVelocity[3] = 
 {
  glm::radians(180.0f),
@@ -85,7 +120,7 @@ std::bitset<5> keys{ 0x0 };
 
 void myUpdate(GLFWwindow* window, double tDelta) {
 
-	float PSRotation = glm::radians(180.0f);
+	float PSRotation = glm::radians(0.0f);
 
 	float BrownCoatSpin = glm::radians(2.0f);
 
@@ -141,6 +176,8 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 			PeaShooter->position.x += playerSpeed * (float)tDelta;
 		}
 
+
+		postUpdate(window, tDelta);
  	}
 	
 	

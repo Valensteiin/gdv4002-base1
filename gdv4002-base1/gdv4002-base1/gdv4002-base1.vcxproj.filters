@@ -25,6 +25,9 @@
     <Filter Include="imgui\Debug Filters">
       <UniqueIdentifier>{a6eab866-0c8b-49cf-8b49-0118bf99a18d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="My Classes">
+      <UniqueIdentifier>{a89fcc54-e3af-46d8-8589-aa923f81ed88}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -74,6 +77,9 @@
     </ClCompile>
     <ClCompile Include="enemy.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PLayer.cpp">
+      <Filter>My Classes</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -130,6 +136,9 @@
     </ClInclude>
     <ClInclude Include="keys.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PLayer.h">
+      <Filter>My Classes</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
